@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ff4d6d, #ff85a2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+    }
+
+    .container {
+        z-index: 2;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        font-weight: 900;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        background: #00e676;
+        color: black;
+    }
+
+    #noBtn {
+        background: #ff1744;
+        color: white;
+        position: absolute;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        font-size: 24px;
+        animation: float 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh) scale(1);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh) scale(1.5);
+            opacity: 0;
+        }
+    }
+
+    /* YES screen */
+    .celebration {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .celebration h2 {
+        font-size: 2.5rem;
+        font-weight: 900;
+    }
+
+    .graffiti {
+        position: absolute;
+        font-size: 30px;
+        animation: graffitiPop 3s infinite;
+    }
+
+    @keyframes graffitiPop {
+        0% { transform: scale(0.8) rotate(0deg); opacity: 0.7; }
+        50% { transform: scale(1.2) rotate(15deg); opacity: 1; }
+        100% { transform: scale(0.8) rotate(-15deg); opacity: 0.7; }
+    }
+
+    img {
+        max-width: 250px;
+        width: 80%;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container" id="mainContent">
+    <h1>AARUSHI, WILL YOU BE MY VALENTINE?</h1>
+    <div class="buttons">
+        <button id="yesBtn">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+</div>
+
+<div class="celebration" id="celebrate">
+    <h2>I KNEW YOU LOVE ME 💖</h2>
+    <img src="https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif" alt="Dancing Love">
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const mainContent = document.getElementById("mainContent");
+    const celebrate = document.getElementById("celebrate");
+
+    // Move NO button
+    function moveNo() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    // YES click
+    yesBtn.addEventListener("click", () => {
+        mainContent.style.display = "none";
+        celebrate.style.display = "flex";
+        explodeGraffiti();
+    });
+
+    // Floating hearts generator
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+
+    // Graffiti explosion
+    function explodeGraffiti() {
+        for (let i = 0; i < 30; i++) {
+            const g = document.createElement("div");
+            g.classList.add("graffiti");
+            g.innerText = "💘";
+            g.style.left = Math.random() * 100 + "vw";
+            g.style.top = Math.random() * 100 + "vh";
+            document.body.appendChild(g);
+        }
+    }
+</script>
+
+</body>
+</html>
